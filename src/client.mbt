@@ -1,6 +1,6 @@
 ///|
 /// This module's version: the one in moon.mod, which scripts/gates.sh checks.
-let version : String = "0.3.2"
+let version : String = "0.3.3"
 
 ///|
 /// The default `User-Agent`, naming this module's version.

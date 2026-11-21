@@ -7,6 +7,15 @@ never does. Every breaking change is listed with a migration note.
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-11-21
+
+### Changed
+
+- **Needs MoonBit 0.10.22.** Depends on gaato/mttp 0.5.2: on 0.10.22,
+  core/async's readers take `read_into(MutArrayView[Byte])`, so gaato/mttp
+  0.5.1, which requesto 0.3.2 depends on, does not build for native or wasm.
+  Migration: build with MoonBit 0.10.22 or later.
+
 ## [0.3.2] - 2026-11-21
 
 ### Changed
