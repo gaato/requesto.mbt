@@ -60,6 +60,13 @@ run moon info
 # Only meaningful in CI: in a jj working copy `git diff` compares against the parent change,
 # so uncommitted edits would look stale. Set REQ_CHECK_MBTI=1 to enforce locally.
 if [ "${CI:-}" = true ] || [ "${REQ_CHECK_MBTI:-}" = 1 ]; then
-  git diff --exit-code -- '*.mbti' || { echo "pkg.generated.mbti is stale: run 'moon info' and commit" >&2; exit 1; }
+  # Nightly changed just the generated banner. Keep the pinned check exact
+  # and compare every declaration even when the compiler is different.
+  compiler=$(moonc -v)
+  diff_opts=()
+  if [[ $compiler != "v$(<moonbit-version) "* ]]; then
+    diff_opts+=("-I^// Generated (using \`moon info\`|file), DON'T EDIT IT$")
+  fi
+  git diff --exit-code "${diff_opts[@]}" -- '*.mbti' || { echo "pkg.generated.mbti is stale: run 'moon info' and commit" >&2; exit 1; }
 fi
 echo "gates: OK"

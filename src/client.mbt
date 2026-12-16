@@ -89,8 +89,8 @@ pub fn EventHooks::new(
 /// network. The handler has the type of an mttp server handler, so an app
 /// served with `@server.serve` can be passed here and called without a
 /// socket (what httpx2's `ASGITransport` does).
-pub struct MockTransport {
-  priv backend : &@mttp.Backend
+struct MockTransport {
+  backend : &@mttp.Backend
 }
 
 ///|
@@ -117,15 +117,15 @@ pub impl @mttp.Backend for MockTransport with fn close(self) {
 
 ///|
 /// An mttp client plus the defaults requesto adds on top.
-pub struct Client {
-  priv inner : @mttp.Client
-  priv clock : &@rt.Clock
-  priv base_url : String
-  priv auth : Auth?
-  priv params : Array[(String, String)]
-  priv follow_redirects : Bool
-  priv max_body_bytes : Int32
-  priv hooks : EventHooks
+struct Client {
+  inner : @mttp.Client
+  clock : &@rt.Clock
+  base_url : String
+  auth : Auth?
+  params : Array[(String, String)]
+  follow_redirects : Bool
+  max_body_bytes : Int32
+  hooks : EventHooks
 }
 
 ///|

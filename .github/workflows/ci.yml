@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 30
     container:
       # Pinned toolchain, the same image as gaato/mttp.
-      image: ghcr.io/gaato/moonbit:0.10.22-124d61d05
+      image: ghcr.io/gaato/moonbit:1.0.0-rc2-ca74ebe6d
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,5 +43,8 @@ jobs:
 
       - name: Coverage ledger
         run: |
-          command -v jq >/dev/null && command -v gawk >/dev/null || { apt-get update && apt-get install -y --no-install-recommends jq gawk; }
+          if ! command -v jq >/dev/null || ! command -v gawk >/dev/null; then
+            apt-get update
+            apt-get install -y --no-install-recommends jq gawk
+          fi
           scripts/coverage_report.sh

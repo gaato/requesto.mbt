@@ -68,9 +68,7 @@ pub(all) enum Auth {
   Digest(String, String)
 }
 
-pub struct Client {
-  // private fields
-}
+type Client
 pub fn Client::build_request(Self, String, String, params? : Array[(String, String)], headers? : Array[(String, String)], content? : Bytes, text? : String, data? : Array[(String, String)], files? : Array[@multipart.Part], json? : @json.Json, auth? : Auth, trace? : (@mttp_core.PhaseEvent) -> Unit) -> @mttp_core.Request raise HTTPError
 pub fn Client::close(Self) -> Unit
 pub async fn Client::delete(Self, String, params? : Array[(String, String)], headers? : Array[(String, String)], auth? : Auth, trace? : (@mttp_core.PhaseEvent) -> Unit, follow_redirects? : Bool) -> Response raise HTTPError
@@ -99,9 +97,7 @@ pub(all) struct Limits {
 }
 pub fn Limits::new(max_connections? : Int32?, max_keepalive_connections? : Int32, keepalive_expiry? : Int32) -> Self
 
-pub struct MockTransport {
-  // private fields
-}
+type MockTransport
 pub fn MockTransport::close(Self) -> Unit
 pub fn MockTransport::new(async (@mttp_core.Request) -> @mttp_core.Response noraise) -> Self
 pub async fn MockTransport::send(Self, @mttp_core.Request, @mttp_core.SendOptions) -> @mttp_core.Response raise @mttp_core.TransportError
